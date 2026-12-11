@@ -172,9 +172,10 @@ def _save_sync_log(
                 log.name,
                 result.item_code,
                 _ACTION_LABELS[result.action],
-                result.net_price,
-                result.gross_price,
-                result.tax_rate,
+                # Float-Spalten sind NOT NULL; übersprungene/fehlerhafte Artikel haben keinen Preis
+                result.net_price or 0,
+                result.gross_price or 0,
+                result.tax_rate or 0,
                 result.reason,
                 user,
                 now,
